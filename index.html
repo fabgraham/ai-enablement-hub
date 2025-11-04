@@ -1,14 +1,253 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.1">
-  <style type="text/css">
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Enablement Hub</title>
+  <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
+  <!-- Root wrapper for style isolation (SharePoint compatibility) -->
+  <div class="ai-hub">
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero__container">
+        <div class="hero__left">
+          <span class="badge">AI Enablement Hub</span>
+          <h1 class="hero__title">AI Enablement Hub</h1>
+        </div>
+        <div class="hero__right">
+          <p class="hero__description">
+            Organise approved prompts, training material, and AI news for enablement.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content">
+      <div class="content__container">
+
+        <!-- Prompt Space Card (65%) -->
+        <div class="card prompt-space">
+          <!-- Header -->
+          <div class="prompt-space__header">
+            <h2 class="prompt-space__title">Prompt Space</h2>
+            <button class="button button--ghost button--pill" id="addCategoryBtn">
+              + New category
+            </button>
+          </div>
+
+          <!-- Category chips -->
+          <div class="prompt-space__category-chips" id="categoryChips">
+            <!-- Categories will be rendered here -->
+          </div>
+
+          <!-- Two panels -->
+          <div class="prompt-space__panels">
+
+            <!-- Upload panel (left) -->
+            <div class="upload-panel">
+              <div class="drop-zone" id="dropZone">
+                <svg class="drop-zone__icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <p class="drop-zone__text">Drop .doc, .docx or .pdf here</p>
+                <p class="drop-zone__subtext">or click to browse</p>
+                <input type="file" id="fileInput" accept=".doc,.docx,.pdf" multiple style="display: none;">
+              </div>
+
+              <!-- File list -->
+              <div class="file-list" id="fileList">
+                <!-- Files will be rendered here -->
+              </div>
+
+              <!-- Error alert placeholder -->
+              <div class="inline-alert" id="uploadError" style="display: none;"></div>
+            </div>
+
+            <!-- Text prompts panel (right) -->
+            <div class="prompts-panel">
+              <div class="prompts-panel__header">
+                <h3 class="prompts-panel__title">Text prompts</h3>
+                <button class="button button--primary button--pill" id="addPromptBtn">Add prompt</button>
+              </div>
+
+              <!-- Prompt list -->
+              <div class="prompt-list" id="promptList">
+                <!-- Prompts will be rendered here -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- AI News Card (35%) -->
+        <div class="card ai-news">
+          <!-- Header -->
+          <div class="ai-news__header">
+            <h2 class="ai-news__title">AI News</h2>
+            <button class="button button--primary button--pill" id="addNewsBtn">+ Add link</button>
+          </div>
+
+          <!-- News list -->
+          <div class="news-list" id="newsList">
+            <!-- News items will be rendered here -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Modals -->
+
+  <!-- Add Category Modal -->
+  <div class="modal-overlay" id="addCategoryModal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="addCategoryModalTitle">
+    <div class="modal-content">
+      <div class="modal__header">
+        <h3 id="addCategoryModalTitle" class="modal__title">Add New Category</h3>
+        <button class="icon-button modal__close" aria-label="Close modal" data-close-modal="addCategoryModal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <form id="addCategoryForm">
+          <div class="form-group">
+            <label for="categoryName" class="form-label">Category Name</label>
+            <input type="text" id="categoryName" class="form-input" placeholder="e.g., Partner" required>
+          </div>
+          <div class="modal__actions">
+            <button type="button" class="button button--ghost" data-close-modal="addCategoryModal">Cancel</button>
+            <button type="submit" class="button button--primary">Create Category</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Prompt Modal -->
+  <div class="modal-overlay" id="addPromptModal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="addPromptModalTitle">
+    <div class="modal-content">
+      <div class="modal__header">
+        <h3 id="addPromptModalTitle" class="modal__title">Add Text Prompt</h3>
+        <button class="icon-button modal__close" aria-label="Close modal" data-close-modal="addPromptModal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <form id="addPromptForm">
+          <div class="form-group">
+            <label for="promptTitle" class="form-label">Title</label>
+            <input type="text" id="promptTitle" class="form-input" placeholder="e.g., Sales call opener" required>
+          </div>
+          <div class="form-group">
+            <label for="promptText" class="form-label">Prompt Text</label>
+            <textarea id="promptText" class="form-textarea" placeholder="Enter your prompt text here..." required></textarea>
+          </div>
+          <div class="modal__actions">
+            <button type="button" class="button button--ghost" data-close-modal="addPromptModal">Cancel</button>
+            <button type="submit" class="button button--primary">Add Prompt</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Prompt Modal -->
+  <div class="modal-overlay" id="viewPromptModal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="viewPromptModalTitle">
+    <div class="modal-content">
+      <div class="modal__header">
+        <h3 id="viewPromptModalTitle" class="modal__title"></h3>
+        <button class="icon-button modal__close" aria-label="Close modal" data-close-modal="viewPromptModal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p class="prompt-text" id="viewPromptText"></p>
+      </div>
+      <div class="modal__actions">
+        <button type="button" class="button button--primary" id="copyPromptBtn">Copy prompt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add News Modal -->
+  <div class="modal-overlay" id="addNewsModal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="addNewsModalTitle">
+    <div class="modal-content">
+      <div class="modal__header">
+        <h3 id="addNewsModalTitle" class="modal__title">Add AI News</h3>
+        <button class="icon-button modal__close" aria-label="Close modal" data-close-modal="addNewsModal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <form id="addNewsForm">
+          <div class="form-group">
+            <label for="newsTitle" class="form-label">Title</label>
+            <input type="text" id="newsTitle" class="form-input" placeholder="e.g., OpenAI releases GPT-5" required>
+          </div>
+          <div class="form-group">
+            <label for="newsUrl" class="form-label">URL</label>
+            <input type="url" id="newsUrl" class="form-input" placeholder="https://..." required>
+          </div>
+          <div class="form-group">
+            <label for="newsNote" class="form-label">Note (optional)</label>
+            <textarea id="newsNote" class="form-textarea" placeholder="Brief summary or notes..."></textarea>
+          </div>
+          <div class="modal__actions">
+            <button type="button" class="button button--ghost" data-close-modal="addNewsModal">Cancel</button>
+            <button type="submit" class="button button--primary">Add News</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-overlay" id="confirmModal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-content">
+      <div class="modal__header">
+        <h3 id="confirmModalTitle" class="modal__title">Confirm Action</h3>
+        <button class="icon-button modal__close" aria-label="Close modal" data-close-modal="confirmModal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p id="confirmMessage"></p>
+      </div>
+      <div class="modal__actions">
+        <button type="button" class="button button--ghost" data-close-modal="confirmModal">Cancel</button>
+        <button type="button" class="button button--danger" id="confirmAction">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" style="display: none;">
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="scripts/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,112 @@
+/* ============================================
+   Layout
+   ============================================ */
+
+/* Body and Page Background */
+body {
+  background: #f5f5f6;
+  margin: 0;
+  padding: 0;
+}
+
+.ai-hub {
+  background: var(--color-bg-secondary);
+  min-height: 100vh;
+}
+
+/* Hero Section */
+.ai-hub .hero {
+  padding-top: 6rem;          /* 96px */
+  padding-bottom: 3rem;       /* 48px */
+}
+
+.ai-hub .hero__container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  gap: 3rem;                  /* 48px */
+  align-items: center;
+}
+
+.ai-hub .hero__left {
+  flex: 1;
+}
+
+.ai-hub .hero__right {
+  flex: 1;
+  max-width: 400px;
+}
+
+/* Badge */
+.ai-hub .badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;       /* 8px 16px */
+  background: var(--color-badge-bg);
+  color: var(--color-badge-text);
+  border-radius: var(--radius-lg);
+  font-size: 0.875rem;        /* 14px */
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* Content Section */
+.ai-hub .content {
+  padding-bottom: 4rem;       /* 64px */
+}
+
+.ai-hub .content__container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  gap: 1.5rem;                /* 24px */
+  align-items: flex-start;
+}
+
+/* Card Base */
+.ai-hub .card {
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-2xl);  /* 24px */
+  padding: var(--space-lg);          /* 24px */
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease;
+}
+
+/* Prompt Space Card (65%) */
+.ai-hub .prompt-space {
+  flex: 0 0 65%;
+}
+
+/* AI News Card (35%) */
+.ai-hub .ai-news {
+  flex: 0 0 calc(35% - 1.5rem);
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+  .ai-hub .hero {
+    padding-top: 3rem;          /* 48px - reduced */
+  }
+
+  .ai-hub .hero__container {
+    flex-direction: column;
+    gap: 1.5rem;                /* 24px */
+    align-items: flex-start;
+  }
+
+  .ai-hub .hero__right {
+    max-width: 100%;
+  }
+
+  .ai-hub .content__container {
+    flex-direction: column;
+  }
+
+  .ai-hub .prompt-space,
+  .ai-hub .ai-news {
+    flex: none;
+    width: 100%;
+  }
+}

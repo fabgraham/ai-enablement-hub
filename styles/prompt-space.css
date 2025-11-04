@@ -1,0 +1,276 @@
+/* ============================================
+   Prompt Space Card
+   ============================================ */
+
+/* Header */
+.ai-hub .prompt-space__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;      /* 24px */
+}
+
+.ai-hub .prompt-space__title {
+  font-size: 1.25rem;         /* 20px */
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+/* Category Chips */
+.ai-hub .prompt-space__category-chips {
+  display: flex;
+  gap: 0.5rem;                /* 8px */
+  overflow-x: auto;
+  padding-bottom: 0.5rem;     /* 8px */
+  margin-bottom: 1.5rem;      /* 24px */
+  scrollbar-width: thin;
+}
+
+.ai-hub .prompt-space__category-chips::-webkit-scrollbar {
+  height: 4px;
+}
+
+.ai-hub .prompt-space__category-chips::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+  border-radius: 2px;
+}
+
+.ai-hub .prompt-space__category-chips::-webkit-scrollbar-thumb {
+  background: var(--color-border-medium);
+  border-radius: 2px;
+}
+
+.ai-hub .category-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;                /* 8px */
+  padding: 0.5rem 0.875rem;   /* 8px 14px */
+  background: var(--color-chip-bg);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-lg);  /* 12px */
+  font-size: 0.875rem;        /* 14px */
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.ai-hub .category-chip:hover {
+  background: var(--color-bg-tertiary);
+  border-color: var(--color-border-medium);
+}
+
+.ai-hub .category-chip--active {
+  background: var(--color-chip-active-bg);
+  color: var(--color-chip-active-text);
+  border-color: var(--color-chip-active-text);
+  font-weight: 600;
+}
+
+.ai-hub .category-chip__delete {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  transition: color 0.2s ease;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.ai-hub .category-chip__delete:hover {
+  color: var(--color-danger);
+}
+
+/* Two Panel Layout */
+.ai-hub .prompt-space__panels {
+  display: flex;
+  gap: 1.5rem;                /* 24px */
+}
+
+/* Upload Panel */
+.ai-hub .upload-panel {
+  flex: 1;
+}
+
+.ai-hub .drop-zone {
+  border: 2px dashed var(--color-border-medium);
+  border-radius: var(--radius-xl);  /* 16px */
+  padding: 2rem;                    /* 32px */
+  text-align: center;
+  background: var(--color-bg-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ai-hub .drop-zone:hover,
+.ai-hub .drop-zone.drag-over {
+  border-color: var(--color-accent-primary);
+  background: var(--color-badge-bg);
+}
+
+.ai-hub .drop-zone.uploading {
+  pointer-events: none;
+  opacity: 0.6;
+  border-color: var(--color-accent-primary);
+}
+
+.ai-hub .drop-zone__icon {
+  color: var(--color-text-tertiary);
+  margin-bottom: 1rem;
+}
+
+.ai-hub .drop-zone__text {
+  font-size: 0.875rem;        /* 14px */
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin: 0 0 0.25rem 0;
+}
+
+.ai-hub .drop-zone__subtext {
+  font-size: 0.75rem;         /* 12px */
+  color: var(--color-text-tertiary);
+  margin: 0;
+}
+
+/* File List */
+.ai-hub .file-list {
+  margin-top: 1rem;           /* 16px */
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;               /* 12px */
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.ai-hub .file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;           /* 12px */
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);  /* 8px */
+  border: 1px solid var(--color-border-light);
+  transition: all 0.2s ease;
+}
+
+.ai-hub .file-item:hover {
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border-medium);
+}
+
+.ai-hub .file-item__info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.ai-hub .file-item__icon {
+  width: 20px;
+  height: 20px;
+  color: var(--color-accent-primary);
+  flex-shrink: 0;
+}
+
+.ai-hub .file-item__details {
+  flex: 1;
+  min-width: 0;
+}
+
+.ai-hub .file-item__name {
+  font-size: 0.875rem;        /* 14px */
+  font-weight: 500;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ai-hub .file-item__date {
+  font-size: 0.75rem;         /* 12px */
+  color: var(--color-text-tertiary);
+  margin-top: 0.25rem;        /* 4px */
+}
+
+/* Prompts Panel */
+.ai-hub .prompts-panel {
+  flex: 1;
+}
+
+.ai-hub .prompts-panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;        /* 16px */
+}
+
+.ai-hub .prompts-panel__title {
+  font-size: 1rem;            /* 16px */
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+/* Prompt List */
+.ai-hub .prompt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;               /* 12px */
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.ai-hub .prompt-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;           /* 12px */
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);  /* 8px */
+  border: 1px solid var(--color-border-light);
+  transition: all 0.2s ease;
+  gap: 0.75rem;
+}
+
+.ai-hub .prompt-item:hover {
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border-medium);
+}
+
+.ai-hub .prompt-item__title {
+  font-size: 0.875rem;        /* 14px */
+  font-weight: 500;
+  color: var(--color-text-primary);
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ai-hub .prompt-item__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ai-hub .prompt-space__panels {
+    flex-direction: column;
+  }
+
+  .ai-hub .prompt-space__category-chips {
+    overflow-x: auto;
+  }
+
+  .ai-hub .drop-zone {
+    padding: 1.5rem;            /* 24px */
+  }
+}
