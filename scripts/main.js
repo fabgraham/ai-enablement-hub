@@ -13,6 +13,10 @@ import * as Utils from './utils.js';
 // INITIALIZATION
 // ============================================
 
+// Search state
+let promptSearchQuery = '';
+let newsSearchQuery = '';
+
 document.addEventListener('DOMContentLoaded', async () => {
   console.log('AI Enablement Hub initializing...');
 
@@ -156,16 +160,26 @@ function handleDeleteCategory(categoryId, categoryName) {
 
 function renderFiles() {
   const container = document.getElementById('fileList');
-  const files = State.getFiles();
+  let files = State.getFiles();
   const currentUser = State.getCurrentUser();
   const canDel = Permissions.canDelete(currentUser);
+
+  // Filter by search query
+  if (promptSearchQuery) {
+    files = files.filter(file =>
+      file.name.toLowerCase().includes(promptSearchQuery.toLowerCase())
+    );
+  }
 
   container.innerHTML = '';
 
   if (files.length === 0) {
+    const emptyMessage = promptSearchQuery
+      ? `No files matching "${promptSearchQuery}"`
+      : 'No files in this category yet. Upload a document to store the approved version.';
     container.innerHTML = `
       <div class="empty-state">
-        No files in this category yet. Upload a document to store the approved version.
+        ${emptyMessage}
       </div>
     `;
     return;
@@ -505,16 +519,27 @@ function handleDeletePrompt(promptId, promptTitle) {
 
 function renderNews() {
   const container = document.getElementById('newsList');
-  const newsItems = State.getNews();
+  let newsItems = State.getNews();
   const currentUser = State.getCurrentUser();
   const canDel = Permissions.canDelete(currentUser);
+
+  // Filter by search query
+  if (newsSearchQuery) {
+    newsItems = newsItems.filter(news =>
+      news.title.toLowerCase().includes(newsSearchQuery.toLowerCase()) ||
+      (news.note && news.note.toLowerCase().includes(newsSearchQuery.toLowerCase()))
+    );
+  }
 
   container.innerHTML = '';
 
   if (newsItems.length === 0) {
+    const emptyMessage = newsSearchQuery
+      ? `No news matching "${newsSearchQuery}"`
+      : 'No AI news yet. Add the latest OpenAI/Microsoft/Qlik items.';
     container.innerHTML = `
       <div class="empty-state">
-        No AI news yet. Add the latest OpenAI/Microsoft/Qlik items.
+        ${emptyMessage}
       </div>
     `;
     return;
@@ -691,6 +716,23 @@ function attachEventListeners() {
 
   // Copy prompt button
   document.getElementById('copyPromptBtn')?.addEventListener('click', handleCopyPrompt);
+
+  // Search inputs
+  const promptSearchInput = document.getElementById('promptSearchInput');
+  if (promptSearchInput) {
+    promptSearchInput.addEventListener('input', (e) => {
+      promptSearchQuery = e.target.value.trim();
+      renderFiles();
+    });
+  }
+
+  const newsSearchInput = document.getElementById('newsSearchInput');
+  if (newsSearchInput) {
+    newsSearchInput.addEventListener('input', (e) => {
+      newsSearchQuery = e.target.value.trim();
+      renderNews();
+    });
+  }
 
   // Form submissions
   document.getElementById('addCategoryForm')?.addEventListener('submit', handleCategoryFormSubmit);

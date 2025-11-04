@@ -4,7 +4,8 @@ A modern, SaaS-style web application for managing AI prompts, training materials
 
 ## Features
 
-- **Prompt Management**: Organize prompts by category, upload files, or store text-only prompts
+- **Prompt Management**: Organize prompts by category and upload training material files
+- **Search Functionality**: Search and filter prompts and AI news in real-time
 - **AI News**: Keep track of latest AI industry updates from OpenAI, Microsoft, Qlik, etc.
 - **Category Organization**: Create custom categories to organize materials
 - **Permission-Based Access**: Role-based access control for owners and editors
@@ -50,12 +51,13 @@ ai-enablement-hub/
 
 - **Categories**: Organize prompts into categories (Sales Enablement is default and protected)
 - **File Upload**: Drag-and-drop or click to upload Word/PDF files (max 10MB)
-- **Text Prompts**: Add text-only prompts with title and content
-- **View & Copy**: View full prompt text and copy to clipboard
+- **Search**: Real-time search to filter files by name
+- **File Management**: View uploaded files with dates and delete capabilities
 
 ### AI News
 
 - **Add Links**: Share AI news articles with title, URL, and optional notes
+- **Search**: Real-time search to filter news by title and notes
 - **Auto-Dating**: News items automatically dated in UK format (DD MMM YYYY)
 - **External Links**: News titles link directly to articles (open in new tab)
 
@@ -109,7 +111,7 @@ This application uses a **clean SaaS-style design**:
 
 ## Responsive Design
 
-- **Desktop (>768px)**: Two-column layout with 65/35 split
+- **Desktop (>768px)**: Two-column layout with 50/50 split
 - **Tablet (768px-1024px)**: Adjusted proportions
 - **Mobile (<768px)**: Stacked single-column layout
 

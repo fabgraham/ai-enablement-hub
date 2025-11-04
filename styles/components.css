@@ -121,6 +121,29 @@
   transition: all 0.2s ease;
 }
 
+/* Search Input */
+.ai-hub .search-input {
+  padding: 0.625rem 1rem;     /* 10px 16px */
+  border: 1px solid var(--color-border-medium);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;        /* 14px */
+  color: var(--color-text-primary);
+  background: var(--color-bg-secondary);
+  transition: all 0.2s ease;
+  min-width: 200px;
+}
+
+.ai-hub .search-input:focus {
+  outline: none;
+  border-color: var(--color-accent-primary);
+  background: var(--color-bg-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.ai-hub .search-input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
 .ai-hub .form-input:focus,
 .ai-hub .form-textarea:focus {
   outline: none;

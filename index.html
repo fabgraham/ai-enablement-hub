@@ -13,15 +13,8 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="hero__container">
-        <div class="hero__left">
-          <span class="badge">AI Enablement Hub</span>
-          <h1 class="hero__title">AI Enablement Hub</h1>
-        </div>
-        <div class="hero__right">
-          <p class="hero__description">
-            Organise approved prompts, training material, and AI news for enablement.
-          </p>
-        </div>
+        <h1 class="hero__title">AI Enablement Hub</h1>
+        <p class="hero__subtitle">Your space for approved prompts and AI news.</p>
       </div>
     </section>
 
@@ -34,9 +27,12 @@
           <!-- Header -->
           <div class="prompt-space__header">
             <h2 class="prompt-space__title">Prompt Space</h2>
-            <button class="button button--ghost button--pill" id="addCategoryBtn">
-              + New category
-            </button>
+            <div class="prompt-space__header-actions">
+              <input type="text" class="search-input" id="promptSearchInput" placeholder="Search prompts...">
+              <button class="button button--ghost button--pill" id="addCategoryBtn">
+                + New category
+              </button>
+            </div>
           </div>
 
           <!-- Category chips -->
@@ -44,44 +40,26 @@
             <!-- Categories will be rendered here -->
           </div>
 
-          <!-- Two panels -->
-          <div class="prompt-space__panels">
-
-            <!-- Upload panel (left) -->
-            <div class="upload-panel">
-              <div class="drop-zone" id="dropZone">
-                <svg class="drop-zone__icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="17 8 12 3 7 8"></polyline>
-                  <line x1="12" y1="3" x2="12" y2="15"></line>
-                </svg>
-                <p class="drop-zone__text">Drop .doc, .docx or .pdf here</p>
-                <p class="drop-zone__subtext">or click to browse</p>
-                <input type="file" id="fileInput" accept=".doc,.docx,.pdf" multiple style="display: none;">
-              </div>
-
-              <!-- File list -->
-              <div class="file-list" id="fileList">
-                <!-- Files will be rendered here -->
-              </div>
-
-              <!-- Error alert placeholder -->
-              <div class="inline-alert" id="uploadError" style="display: none;"></div>
+          <!-- Upload panel -->
+          <div class="upload-panel">
+            <div class="drop-zone" id="dropZone">
+              <svg class="drop-zone__icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <p class="drop-zone__text">Drop .doc, .docx or .pdf here</p>
+              <p class="drop-zone__subtext">or click to browse</p>
+              <input type="file" id="fileInput" accept=".doc,.docx,.pdf" multiple style="display: none;">
             </div>
 
-            <!-- Text prompts panel (right) -->
-            <div class="prompts-panel">
-              <div class="prompts-panel__header">
-                <h3 class="prompts-panel__title">Text prompts</h3>
-                <button class="button button--primary button--pill" id="addPromptBtn">Add prompt</button>
-              </div>
-
-              <!-- Prompt list -->
-              <div class="prompt-list" id="promptList">
-                <!-- Prompts will be rendered here -->
-              </div>
+            <!-- File list -->
+            <div class="file-list" id="fileList">
+              <!-- Files will be rendered here -->
             </div>
 
+            <!-- Error alert placeholder -->
+            <div class="inline-alert" id="uploadError" style="display: none;"></div>
           </div>
         </div>
 
@@ -90,7 +68,10 @@
           <!-- Header -->
           <div class="ai-news__header">
             <h2 class="ai-news__title">AI News</h2>
-            <button class="button button--primary button--pill" id="addNewsBtn">+ Add link</button>
+            <div class="ai-news__header-actions">
+              <input type="text" class="search-input" id="newsSearchInput" placeholder="Search news...">
+              <button class="button button--primary button--pill" id="addNewsBtn">+ Add link</button>
+            </div>
           </div>
 
           <!-- News list -->

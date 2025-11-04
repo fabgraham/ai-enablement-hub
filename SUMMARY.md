@@ -11,10 +11,11 @@ All requirements from REQUIREMENTS.md and DESIGN.md have been successfully imple
 ### 1. Complete Landing Page ✅
 
 A fully functional, modern SaaS-style web application with:
-- Hero section with clean branding
-- Two-card layout (Prompt Space 65%, AI News 35%)
+- Hero section with clean branding and subtitle
+- Two-card layout (Prompt Space 50%, AI News 50%)
 - Responsive design (mobile, tablet, desktop)
 - Modern UI with pill buttons, cards, and smooth animations
+- Search functionality for prompts and AI news
 
 ### 2. HTML Structure ✅
 
@@ -97,15 +98,7 @@ A fully functional, modern SaaS-style web application with:
 - ✅ File list with dates (UK format)
 - ✅ Delete files (owners/editors only)
 - ✅ Empty state messaging
-
-### Text Prompts ✅
-- ✅ Add text-only prompts (title + text)
-- ✅ View prompt modal with full text
-- ✅ Copy to clipboard functionality
-- ✅ Status badges (Approved)
-- ✅ Delete prompts (owners/editors only)
-- ✅ Empty state messaging
-- ✅ Scrollable list (max-height with overflow)
+- ✅ Search/filter files by name
 
 ### AI News ✅
 - ✅ Add news items (title, URL, optional note)
@@ -116,6 +109,7 @@ A fully functional, modern SaaS-style web application with:
 - ✅ Delete news (owners/editors only)
 - ✅ Empty state messaging
 - ✅ Sort by date (newest first)
+- ✅ Search/filter news by title and note
 
 ### Permissions ✅
 - ✅ Hardcoded owner list (`HUB_OWNERS`)
@@ -264,7 +258,7 @@ The application is **production-ready** for SharePoint integration:
 - Replace hardcoded `HUB_OWNERS` with SharePoint group check
 - Implement draft/approval workflow for prompts
 - Add category cascade delete (remove files/prompts)
-- Add search/filter functionality
+- ✅ ~~Add search/filter functionality~~ (Completed)
 - Implement drag-and-drop reordering
 - Add dark mode theme
 
