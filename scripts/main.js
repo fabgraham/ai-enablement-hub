@@ -17,6 +17,19 @@ import * as Utils from './utils.js';
 let promptSearchQuery = '';
 let newsSearchQuery = '';
 
+// Pagination state
+let filesDisplayLimit = 10;
+let promptsDisplayLimit = 10;
+let newsDisplayLimit = 10;
+
+// Sorting state
+let filesSortBy = 'date'; // 'date' or 'name'
+let promptsSortBy = 'date'; // 'date' or 'name'
+let newsSortBy = 'date'; // 'date' or 'name'
+
+// Grouping state for news
+let newsGroupBy = 'month'; // 'month' or 'week' or 'none'
+
 document.addEventListener('DOMContentLoaded', async () => {
   console.log('AI Enablement Hub initializing...');
 
@@ -171,9 +184,16 @@ function renderFiles() {
     );
   }
 
+  // Sort files
+  files = sortItems(files, filesSortBy);
+
+  const totalFiles = files.length;
+  const displayedFiles = files.slice(0, filesDisplayLimit);
+  const hasMore = totalFiles > filesDisplayLimit;
+
   container.innerHTML = '';
 
-  if (files.length === 0) {
+  if (totalFiles === 0) {
     const emptyMessage = promptSearchQuery
       ? `No files matching "${promptSearchQuery}"`
       : 'No files in this category yet. Upload a document to store the approved version.';
@@ -185,7 +205,7 @@ function renderFiles() {
     return;
   }
 
-  files.forEach(file => {
+  displayedFiles.forEach(file => {
     const item = document.createElement('div');
     item.className = 'file-item';
 
@@ -221,6 +241,18 @@ function renderFiles() {
 
     container.appendChild(item);
   });
+
+  // Add "Load More" button if needed
+  if (hasMore) {
+    const loadMoreBtn = document.createElement('button');
+    loadMoreBtn.className = 'button button--ghost load-more-btn';
+    loadMoreBtn.textContent = `Load More (${totalFiles - filesDisplayLimit} remaining)`;
+    loadMoreBtn.addEventListener('click', () => {
+      filesDisplayLimit += 10;
+      renderFiles();
+    });
+    container.appendChild(loadMoreBtn);
+  }
 }
 
 function attachFileUploadListeners() {
@@ -360,22 +392,40 @@ function handleDeleteFile(fileId, fileName) {
 
 function renderPrompts() {
   const container = document.getElementById('promptList');
-  const prompts = State.getPrompts();
+  let prompts = State.getPrompts();
   const currentUser = State.getCurrentUser();
   const canDel = Permissions.canDelete(currentUser);
 
+  // Filter by search query (using promptSearchQuery which is already used for files)
+  if (promptSearchQuery) {
+    prompts = prompts.filter(prompt =>
+      prompt.title.toLowerCase().includes(promptSearchQuery.toLowerCase()) ||
+      prompt.text.toLowerCase().includes(promptSearchQuery.toLowerCase())
+    );
+  }
+
+  // Sort prompts
+  prompts = sortItems(prompts, promptsSortBy);
+
+  const totalPrompts = prompts.length;
+  const displayedPrompts = prompts.slice(0, promptsDisplayLimit);
+  const hasMore = totalPrompts > promptsDisplayLimit;
+
   container.innerHTML = '';
 
-  if (prompts.length === 0) {
+  if (totalPrompts === 0) {
+    const emptyMessage = promptSearchQuery
+      ? `No prompts matching "${promptSearchQuery}"`
+      : 'No text prompts yet. Add one or upload a doc.';
     container.innerHTML = `
       <div class="empty-state">
-        No text prompts yet. Add one or upload a doc.
+        ${emptyMessage}
       </div>
     `;
     return;
   }
 
-  prompts.forEach(prompt => {
+  displayedPrompts.forEach(prompt => {
     const item = document.createElement('div');
     item.className = 'prompt-item';
 
@@ -412,6 +462,18 @@ function renderPrompts() {
 
     container.appendChild(item);
   });
+
+  // Add "Load More" button if needed
+  if (hasMore) {
+    const loadMoreBtn = document.createElement('button');
+    loadMoreBtn.className = 'button button--ghost load-more-btn';
+    loadMoreBtn.textContent = `Load More (${totalPrompts - promptsDisplayLimit} remaining)`;
+    loadMoreBtn.addEventListener('click', () => {
+      promptsDisplayLimit += 10;
+      renderPrompts();
+    });
+    container.appendChild(loadMoreBtn);
+  }
 }
 
 function handleAddPrompt() {
@@ -531,6 +593,9 @@ function renderNews() {
     );
   }
 
+  // Sort news
+  newsItems = sortItems(newsItems, newsSortBy);
+
   container.innerHTML = '';
 
   if (newsItems.length === 0) {
@@ -545,7 +610,20 @@ function renderNews() {
     return;
   }
 
-  newsItems.forEach(news => {
+  // Group news if needed
+  if (newsGroupBy !== 'none') {
+    renderGroupedNews(newsItems, canDel, container);
+  } else {
+    renderFlatNews(newsItems, canDel, container);
+  }
+}
+
+function renderFlatNews(newsItems, canDel, container) {
+  const totalNews = newsItems.length;
+  const displayedNews = newsItems.slice(0, newsDisplayLimit);
+  const hasMore = totalNews > newsDisplayLimit;
+
+  displayedNews.forEach(news => {
     const item = document.createElement('div');
     item.className = 'news-item';
 
@@ -579,6 +657,92 @@ function renderNews() {
     }
 
     container.appendChild(item);
+  });
+
+  // Add "Load More" button if needed
+  if (hasMore) {
+    const loadMoreBtn = document.createElement('button');
+    loadMoreBtn.className = 'button button--ghost load-more-btn';
+    loadMoreBtn.textContent = `Load More (${totalNews - newsDisplayLimit} remaining)`;
+    loadMoreBtn.addEventListener('click', () => {
+      newsDisplayLimit += 10;
+      renderNews();
+    });
+    container.appendChild(loadMoreBtn);
+  }
+}
+
+function renderGroupedNews(newsItems, canDel, container) {
+  // Group news by month or week
+  const groups = {};
+
+  newsItems.forEach(news => {
+    const date = new Date(news.date);
+    let groupKey;
+
+    if (newsGroupBy === 'month') {
+      groupKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+    } else { // week
+      const weekNum = Utils.getWeekNumber(date);
+      groupKey = `${date.getFullYear()}-W${String(weekNum).padStart(2, '0')}`;
+    }
+
+    if (!groups[groupKey]) {
+      groups[groupKey] = [];
+    }
+    groups[groupKey].push(news);
+  });
+
+  // Sort group keys (most recent first)
+  const sortedGroupKeys = Object.keys(groups).sort().reverse();
+
+  // Render each group
+  sortedGroupKeys.forEach(groupKey => {
+    const groupNews = groups[groupKey];
+    const groupDate = groupNews[0].date;
+
+    // Create group header
+    const groupHeader = document.createElement('div');
+    groupHeader.className = 'news-group-header';
+    groupHeader.textContent = formatGroupHeader(groupKey, newsGroupBy);
+    container.appendChild(groupHeader);
+
+    // Render news items in this group
+    groupNews.forEach(news => {
+      const item = document.createElement('div');
+      item.className = 'news-item';
+
+      const notePreview = news.note ? Utils.truncateText(news.note, 100) : '';
+
+      item.innerHTML = `
+        <a href="${Utils.escapeHtml(news.url)}" class="news-item__title" target="_blank" rel="noopener noreferrer">
+          ${Utils.escapeHtml(news.title)}
+        </a>
+        <div class="news-item__meta">
+          <span class="news-item__date">${Utils.formatDateUK(news.date)}</span>
+          ${notePreview ? `
+            <span class="news-item__separator">·</span>
+            <span class="news-item__note">${Utils.escapeHtml(notePreview)}</span>
+          ` : ''}
+        </div>
+        ${canDel ? `
+          <button class="icon-button delete news-item__delete" aria-label="Delete news item" data-news-id="${news.id}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+          </button>
+        ` : ''}
+      `;
+
+      // Delete button
+      if (canDel) {
+        const deleteBtn = item.querySelector('.news-item__delete');
+        deleteBtn?.addEventListener('click', () => handleDeleteNews(news.id, news.title));
+      }
+
+      container.appendChild(item);
+    });
   });
 }
 
@@ -663,6 +827,63 @@ function handleDeleteNews(newsId, newsTitle) {
 }
 
 // ============================================
+// HELPER FUNCTIONS
+// ============================================
+
+function sortItems(items, sortBy) {
+  const sorted = [...items];
+
+  if (sortBy === 'name') {
+    sorted.sort((a, b) => {
+      const nameA = (a.name || a.title || '').toLowerCase();
+      const nameB = (b.name || b.title || '').toLowerCase();
+      return nameA.localeCompare(nameB);
+    });
+  } else { // date
+    sorted.sort((a, b) => {
+      const dateA = new Date(a.uploadedAt || a.date);
+      const dateB = new Date(b.uploadedAt || b.date);
+      return dateB - dateA; // Most recent first
+    });
+  }
+
+  return sorted;
+}
+
+function formatGroupHeader(groupKey, groupBy) {
+  if (groupBy === 'month') {
+    const [year, month] = groupKey.split('-');
+    const date = new Date(year, parseInt(month) - 1, 1);
+    return date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long' });
+  } else { // week
+    const [year, week] = groupKey.split('-W');
+    return `Week ${week}, ${year}`;
+  }
+}
+
+function handleSortChange(section, sortBy) {
+  if (section === 'files') {
+    filesSortBy = sortBy;
+    filesDisplayLimit = 10; // Reset pagination
+    renderFiles();
+  } else if (section === 'prompts') {
+    promptsSortBy = sortBy;
+    promptsDisplayLimit = 10; // Reset pagination
+    renderPrompts();
+  } else if (section === 'news') {
+    newsSortBy = sortBy;
+    newsDisplayLimit = 10; // Reset pagination
+    renderNews();
+  }
+}
+
+function handleGroupChange(groupBy) {
+  newsGroupBy = groupBy;
+  newsDisplayLimit = 10; // Reset pagination
+  renderNews();
+}
+
+// ============================================
 // MODAL MANAGEMENT
 // ============================================
 
@@ -722,7 +943,10 @@ function attachEventListeners() {
   if (promptSearchInput) {
     promptSearchInput.addEventListener('input', (e) => {
       promptSearchQuery = e.target.value.trim();
+      filesDisplayLimit = 10; // Reset pagination
+      promptsDisplayLimit = 10; // Reset pagination
       renderFiles();
+      renderPrompts();
     });
   }
 
@@ -730,7 +954,31 @@ function attachEventListeners() {
   if (newsSearchInput) {
     newsSearchInput.addEventListener('input', (e) => {
       newsSearchQuery = e.target.value.trim();
+      newsDisplayLimit = 10; // Reset pagination
       renderNews();
+    });
+  }
+
+  // Sort dropdowns
+  const promptsSortSelect = document.getElementById('promptsSortSelect');
+  if (promptsSortSelect) {
+    promptsSortSelect.addEventListener('change', (e) => {
+      handleSortChange('prompts', e.target.value);
+    });
+  }
+
+  const newsSortSelect = document.getElementById('newsSortSelect');
+  if (newsSortSelect) {
+    newsSortSelect.addEventListener('change', (e) => {
+      handleSortChange('news', e.target.value);
+    });
+  }
+
+  // Group dropdown for news
+  const newsGroupSelect = document.getElementById('newsGroupSelect');
+  if (newsGroupSelect) {
+    newsGroupSelect.addEventListener('change', (e) => {
+      handleGroupChange(e.target.value);
     });
   }
 

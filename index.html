@@ -28,6 +28,10 @@
           <div class="prompt-space__header">
             <h2 class="prompt-space__title">Prompt Space</h2>
             <div class="prompt-space__header-actions">
+              <select class="sort-select" id="promptsSortSelect" title="Sort prompts">
+                <option value="date">Sort by Date</option>
+                <option value="name">Sort by Name</option>
+              </select>
               <input type="text" class="search-input" id="promptSearchInput" placeholder="Search prompts...">
               <button class="button button--ghost button--pill" id="addCategoryBtn">
                 + New category
@@ -38,6 +42,11 @@
           <!-- Category chips -->
           <div class="prompt-space__category-chips" id="categoryChips">
             <!-- Categories will be rendered here -->
+          </div>
+
+          <!-- Prompt list -->
+          <div class="prompt-list" id="promptList">
+            <!-- Prompts will be rendered here -->
           </div>
 
           <!-- Upload panel -->
@@ -69,8 +78,19 @@
           <div class="ai-news__header">
             <h2 class="ai-news__title">AI News</h2>
             <div class="ai-news__header-actions">
+              <select class="sort-select" id="newsGroupSelect" title="Group news">
+                <option value="month">By Month</option>
+                <option value="week">By Week</option>
+                <option value="none">No Grouping</option>
+              </select>
+              <select class="sort-select" id="newsSortSelect" title="Sort news">
+                <option value="date">Sort by Date</option>
+                <option value="name">Sort by Name</option>
+              </select>
               <input type="text" class="search-input" id="newsSearchInput" placeholder="Search news...">
-              <button class="button button--primary button--pill" id="addNewsBtn">+ Add link</button>
+              <button class="button button--primary button--pill" id="addNewsBtn">
+                <span>+ Add link</span>
+              </button>
             </div>
           </div>
 
@@ -83,9 +103,7 @@
       </div>
     </section>
 
-  </div>
-
-  <!-- Modals -->
+    <!-- Modals -->
 
   <!-- Add Category Modal -->
   <div class="modal-overlay" id="addCategoryModal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="addCategoryModalTitle">
@@ -223,10 +241,12 @@
     </div>
   </div>
 
-  <!-- Toast notification -->
-  <div class="toast" id="toast" style="display: none;">
-    <span id="toastMessage"></span>
-  </div>
+    <!-- Toast notification -->
+    <div class="toast" id="toast" style="display: none;">
+      <span id="toastMessage"></span>
+    </div>
+
+  </div><!-- End .ai-hub -->
 
   <!-- Scripts -->
   <script type="module" src="scripts/main.js"></script>

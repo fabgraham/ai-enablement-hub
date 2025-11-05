@@ -153,6 +153,27 @@
   gap: 0.75rem;               /* 12px */
   max-height: 300px;
   overflow-y: auto;
+  padding-right: 0.5rem;      /* Space for scrollbar */
+  scrollbar-width: thin;
+}
+
+/* Scrollbar styling for webkit browsers */
+.ai-hub .file-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ai-hub .file-list::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+  border-radius: 3px;
+}
+
+.ai-hub .file-list::-webkit-scrollbar-thumb {
+  background: var(--color-border-medium);
+  border-radius: 3px;
+}
+
+.ai-hub .file-list::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-dark);
 }
 
 .ai-hub .file-item {
@@ -232,6 +253,28 @@
   gap: 0.75rem;               /* 12px */
   max-height: 360px;
   overflow-y: auto;
+  padding-right: 0.5rem;      /* Space for scrollbar */
+  scrollbar-width: thin;
+  margin-bottom: 1.5rem;      /* Space before upload panel */
+}
+
+/* Scrollbar styling for webkit browsers */
+.ai-hub .prompt-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ai-hub .prompt-list::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+  border-radius: 3px;
+}
+
+.ai-hub .prompt-list::-webkit-scrollbar-thumb {
+  background: var(--color-border-medium);
+  border-radius: 3px;
+}
+
+.ai-hub .prompt-list::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-dark);
 }
 
 .ai-hub .prompt-item {
@@ -280,5 +323,15 @@
 
   .ai-hub .drop-zone {
     padding: 1.5rem;            /* 24px */
+  }
+
+  .ai-hub .prompt-space__header-actions {
+    width: 100%;
+  }
+
+  .ai-hub .prompt-space__header-actions .sort-select,
+  .ai-hub .prompt-space__header-actions .search-input {
+    min-width: 120px;
+    flex: 1;
   }
 }

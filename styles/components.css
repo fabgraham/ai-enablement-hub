@@ -13,7 +13,10 @@
   border: none;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .ai-hub .button--primary {
@@ -142,6 +145,31 @@
 
 .ai-hub .search-input::placeholder {
   color: var(--color-text-tertiary);
+}
+
+/* Sort/Filter Select */
+.ai-hub .sort-select {
+  padding: 0.625rem 1rem;     /* 10px 16px */
+  border: 1px solid var(--color-border-medium);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;        /* 14px */
+  color: var(--color-text-primary);
+  background: var(--color-bg-secondary);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  min-width: 150px;
+}
+
+.ai-hub .sort-select:hover {
+  border-color: var(--color-border-dark);
+  background: var(--color-bg-tertiary);
+}
+
+.ai-hub .sort-select:focus {
+  outline: none;
+  border-color: var(--color-accent-primary);
+  background: var(--color-bg-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
 .ai-hub .form-input:focus,
@@ -341,4 +369,13 @@
   color: var(--color-text-tertiary);
   font-size: 0.875rem;        /* 14px */
   line-height: 1.5;
+}
+
+/* Load More Button */
+.ai-hub .load-more-btn {
+  width: 100%;
+  margin-top: 0.75rem;        /* 12px */
+  padding: 0.75rem 1rem;      /* 12px 16px */
+  text-align: center;
+  justify-content: center;
 }
