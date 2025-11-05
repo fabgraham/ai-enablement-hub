@@ -74,14 +74,12 @@ body {
 }
 
 /* Responsive Layout */
-@media (max-width: 768px) {
-  .ai-hub .hero {
-    padding-top: 3rem;          /* 48px - reduced */
-  }
 
+/* Large tablets and small laptops (1180px and below) - Stack cards */
+@media (max-width: 1180px) {
   .ai-hub .content__container {
     flex-direction: column;
-    padding: 0 1rem;            /* Reduce horizontal padding on mobile */
+    padding: 0 1.5rem;
   }
 
   .ai-hub .prompt-space,
@@ -91,9 +89,54 @@ body {
   }
 }
 
-/* Medium screens (tablets and small laptops) */
-@media (max-width: 1024px) and (min-width: 769px) {
+/* Medium tablets (1024px and below) - Reduce gap */
+@media (max-width: 1024px) {
   .ai-hub .content__container {
-    padding: 0 1.25rem;         /* Slightly reduced padding for medium screens */
+    gap: 1.25rem;
+    padding: 0 1.25rem;
+  }
+}
+
+/* Small tablets (900px and below) - Further reduce spacing */
+@media (max-width: 900px) {
+  .ai-hub .hero {
+    padding-top: 4rem;          /* 64px - reduced from 96px */
+    padding-bottom: 2.5rem;     /* 40px - reduced from 48px */
+  }
+
+  .ai-hub .content__container {
+    gap: 1rem;
+    padding: 0 1.25rem;
+  }
+
+  .ai-hub .card {
+    padding: 1.25rem;           /* Reduce card padding */
+  }
+}
+
+/* Mobile screens (768px and below) */
+@media (max-width: 768px) {
+  .ai-hub .hero {
+    padding-top: 3rem;          /* 48px */
+    padding-bottom: 2rem;       /* 32px */
+  }
+
+  .ai-hub .content__container {
+    padding: 0 1rem;            /* Reduce horizontal padding on mobile */
+  }
+}
+
+/* Small mobile screens (480px and below) */
+@media (max-width: 480px) {
+  .ai-hub .hero__container {
+    padding: 0 1rem;
+  }
+
+  .ai-hub .content__container {
+    padding: 0 0.75rem;
+  }
+
+  .ai-hub .card {
+    padding: 1rem;              /* Further reduce card padding */
   }
 }
