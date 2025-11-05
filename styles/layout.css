@@ -21,7 +21,7 @@ body {
 }
 
 .ai-hub .hero__container {
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.5rem;
   text-align: center;
@@ -45,12 +45,13 @@ body {
 }
 
 .ai-hub .content__container {
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.5rem;
   display: flex;
   gap: 1.5rem;                /* 24px */
   align-items: flex-start;
+  justify-content: center;
 }
 
 /* Card Base */
@@ -63,19 +64,19 @@ body {
   transition: box-shadow 0.2s ease;
 }
 
-/* Prompt Space Card (50%) */
+/* Prompt Space Card (40%) */
 .ai-hub .prompt-space {
-  flex: 0 0 calc(50% - 0.75rem);  /* 50% minus half the gap */
+  flex: 0 0 40%;
 }
 
-/* AI News Card (50%) */
+/* AI News Card (60%) */
 .ai-hub .ai-news {
-  flex: 0 0 calc(50% - 0.75rem);  /* 50% minus half the gap */
+  flex: 0 0 60%;
 }
 
 /* Responsive Layout */
 
-/* Large tablets and small laptops (1180px and below) - Stack cards */
+/* Large tablets and small laptops (1200px and below) - Stack cards */
 @media (max-width: 1180px) {
   .ai-hub .content__container {
     flex-direction: column;
