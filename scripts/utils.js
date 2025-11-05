@@ -147,3 +147,25 @@ export function getWeekNumber(date) {
   const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
   return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
 }
+
+/**
+ * Get the Monday of a given ISO week
+ * @param {number} year - Four digit year
+ * @param {number} week - ISO week number (1-53)
+ * @returns {Date} - Date object representing the Monday of the ISO week
+ */
+export function getStartOfISOWeek(year, week) {
+  const simple = new Date(Date.UTC(year, 0, 1 + (week - 1) * 7));
+  const dayOfWeek = simple.getUTCDay();
+  const isoWeekStart = new Date(simple);
+
+  if (dayOfWeek === 0) {
+    isoWeekStart.setUTCDate(simple.getUTCDate() - 6);
+  } else if (dayOfWeek <= 4) {
+    isoWeekStart.setUTCDate(simple.getUTCDate() - dayOfWeek + 1);
+  } else {
+    isoWeekStart.setUTCDate(simple.getUTCDate() + (8 - dayOfWeek));
+  }
+
+  return isoWeekStart;
+}

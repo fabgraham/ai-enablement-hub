@@ -18,9 +18,9 @@ let promptSearchQuery = '';
 let newsSearchQuery = '';
 
 // Pagination state
-let filesDisplayLimit = 10;
-let promptsDisplayLimit = 10;
-let newsDisplayLimit = 10;
+let filesDisplayLimit = 5;
+let promptsDisplayLimit = 5;
+let newsDisplayLimit = 5;
 
 // Sorting state
 let filesSortBy = 'date'; // 'date' or 'name'
@@ -469,7 +469,7 @@ function renderPrompts() {
     loadMoreBtn.className = 'button button--ghost load-more-btn';
     loadMoreBtn.textContent = `Load More (${totalPrompts - promptsDisplayLimit} remaining)`;
     loadMoreBtn.addEventListener('click', () => {
-      promptsDisplayLimit += 10;
+      promptsDisplayLimit += 5;
       renderPrompts();
     });
     container.appendChild(loadMoreBtn);
@@ -665,7 +665,7 @@ function renderFlatNews(newsItems, canDel, container) {
     loadMoreBtn.className = 'button button--ghost load-more-btn';
     loadMoreBtn.textContent = `Load More (${totalNews - newsDisplayLimit} remaining)`;
     loadMoreBtn.addEventListener('click', () => {
-      newsDisplayLimit += 10;
+      newsDisplayLimit += 5;
       renderNews();
     });
     container.appendChild(loadMoreBtn);
@@ -675,6 +675,7 @@ function renderFlatNews(newsItems, canDel, container) {
 function renderGroupedNews(newsItems, canDel, container) {
   // Group news by month or week
   const groups = {};
+  let totalItems = 0;
 
   newsItems.forEach(news => {
     const date = new Date(news.date);
@@ -691,10 +692,13 @@ function renderGroupedNews(newsItems, canDel, container) {
       groups[groupKey] = [];
     }
     groups[groupKey].push(news);
+    totalItems++;
   });
 
   // Sort group keys (most recent first)
   const sortedGroupKeys = Object.keys(groups).sort().reverse();
+  let itemsRendered = 0;
+  const hasMore = totalItems > newsDisplayLimit;
 
   // Render each group
   sortedGroupKeys.forEach(groupKey => {
@@ -707,8 +711,10 @@ function renderGroupedNews(newsItems, canDel, container) {
     groupHeader.textContent = formatGroupHeader(groupKey, newsGroupBy);
     container.appendChild(groupHeader);
 
-    // Render news items in this group
+    // Render news items in this group (respecting limit)
     groupNews.forEach(news => {
+      if (itemsRendered >= newsDisplayLimit) return;
+
       const item = document.createElement('div');
       item.className = 'news-item';
 
@@ -742,8 +748,21 @@ function renderGroupedNews(newsItems, canDel, container) {
       }
 
       container.appendChild(item);
+      itemsRendered++;
     });
   });
+
+  // Add "Load More" button if needed
+  if (hasMore) {
+    const loadMoreBtn = document.createElement('button');
+    loadMoreBtn.className = 'button button--ghost load-more-btn';
+    loadMoreBtn.textContent = `Load More (${totalItems - newsDisplayLimit} remaining)`;
+    loadMoreBtn.addEventListener('click', () => {
+      newsDisplayLimit += 5;
+      renderNews();
+    });
+    container.appendChild(loadMoreBtn);
+  }
 }
 
 function handleAddNews() {
@@ -856,8 +875,13 @@ function formatGroupHeader(groupKey, groupBy) {
     const date = new Date(year, parseInt(month) - 1, 1);
     return date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long' });
   } else { // week
-    const [year, week] = groupKey.split('-W');
-    return `Week ${week}, ${year}`;
+    const [yearString, weekString] = groupKey.split('-W');
+    const year = parseInt(yearString, 10);
+    const week = parseInt(weekString, 10);
+    const weekStart = Utils.getStartOfISOWeek(year, week);
+    const day = String(weekStart.getUTCDate()).padStart(2, '0');
+    const month = weekStart.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' });
+    return `Week of ${day} ${month}, ${weekStart.getUTCFullYear()}`;
   }
 }
 
@@ -868,18 +892,18 @@ function handleSortChange(section, sortBy) {
     renderFiles();
   } else if (section === 'prompts') {
     promptsSortBy = sortBy;
-    promptsDisplayLimit = 10; // Reset pagination
+    promptsDisplayLimit = 5; // Reset pagination
     renderPrompts();
   } else if (section === 'news') {
     newsSortBy = sortBy;
-    newsDisplayLimit = 10; // Reset pagination
+    newsDisplayLimit = 5; // Reset pagination
     renderNews();
   }
 }
 
 function handleGroupChange(groupBy) {
   newsGroupBy = groupBy;
-  newsDisplayLimit = 10; // Reset pagination
+  newsDisplayLimit = 5; // Reset pagination
   renderNews();
 }
 
@@ -944,7 +968,7 @@ function attachEventListeners() {
     promptSearchInput.addEventListener('input', (e) => {
       promptSearchQuery = e.target.value.trim();
       filesDisplayLimit = 10; // Reset pagination
-      promptsDisplayLimit = 10; // Reset pagination
+      promptsDisplayLimit = 5; // Reset pagination
       renderFiles();
       renderPrompts();
     });
@@ -954,7 +978,7 @@ function attachEventListeners() {
   if (newsSearchInput) {
     newsSearchInput.addEventListener('input', (e) => {
       newsSearchQuery = e.target.value.trim();
-      newsDisplayLimit = 10; // Reset pagination
+      newsDisplayLimit = 5; // Reset pagination
       renderNews();
     });
   }

@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Enablement Hub</title>
+
+  <style>
+    /* ============================================
+       AI Enablement Hub - CSS Variables
+       ============================================ */
+
+    .ai-hub {
+      /* Background Colors */
+      --color-bg-primary: #ffffff;
+      --color-bg-secondary: #f5f5f6;
+      --color-bg-tertiary: #f9fafb;
+
+      /* Border & Divider Colors */
+      --color-border-light: #e5e7eb;
+      --color-border-medium: #d1d5db;
+      --color-border-dark: #9ca3af;
+
+      /* Text Colors */
+      --color-text-primary: #111827;
+      --color-text-secondary: #6b7280;
+      --color-text-tertiary: #9ca3af;
+      --color-text-white: #ffffff;
+
+      /* Accent & Interactive Colors */
+      --color-accent-primary: #3b82f6;
+      --color-accent-hover: #2563eb;
+      --color-success: #10b981;
+      --color-warning: #f59e0b;
+      --color-danger: #ef4444;
+      --color-info: #8b5cf6;
+
+      /* Badge & Chip Colors */
+      --color-badge-bg: #eff6ff;
+      --color-badge-text: #1e40af;
+      --color-chip-bg: #f3f4f6;
+      --color-chip-active-bg: #e0e7ff;
+      --color-chip-active-text: #4338ca;
+
+      /* Shadow Colors */
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+      /* Typography */
+      --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+      --font-mono: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', 'Courier New', monospace;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2rem;
+      --space-2xl: 3rem;
+      --space-3xl: 4rem;
+      --space-4xl: 5rem;
+      --space-5xl: 6rem;
+
+      /* Border Radius */
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+      --radius-2xl: 1.5rem;
+      --radius-pill: 9999px;
+    }
+
+    /* ============================================
+       CSS Reset
+       ============================================ */
+
+    body {
+      background: #f5f5f6;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ai-hub * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .ai-hub {
+      font-family: var(--font-primary);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--color-text-secondary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: var(--color-bg-secondary);
+      min-height: 100vh;
+    }
+
+    .ai-hub button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    .ai-hub a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .ai-hub input,
+    .ai-hub textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .ai-hub ul,
+    .ai-hub ol {
+      list-style: none;
+    }
+
+    .ai-hub *:focus {
+      outline: none;
+    }
+
+    .ai-hub *:focus-visible {
+      outline: 2px solid var(--color-accent-primary);
+      outline-offset: 2px;
+    }
+
+    /* ============================================
+       Typography
+       ============================================ */
+
+    .ai-hub .hero__title {
+      font-size: 3.75rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+
+    .ai-hub h2 {
+      font-size: 1.875rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--color-text-primary);
+    }
+
+    .ai-hub h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--color-text-primary);
+    }
+
+    .ai-hub h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--color-text-secondary);
+    }
+
+    .ai-hub p {
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--color-text-secondary);
+    }
+
+    .ai-hub .hero__subtitle {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--color-text-secondary);
+      margin: 1rem auto 0;
+      max-width: 600px;
+    }
+
+    .ai-hub .text-small {
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--color-text-tertiary);
+    }
+
+    @media (max-width: 768px) {
+      .ai-hub .hero__title {
+        font-size: 2.5rem;
+      }
+    }
+
+    /* ============================================
+       Layout
+       ============================================ */
+
+    .ai-hub .hero {
+      padding-top: 6rem;
+      padding-bottom: 3rem;
+    }
+
+    .ai-hub .hero__container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      text-align: center;
+    }
+
+    .ai-hub .badge {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: var(--color-badge-bg);
+      color: var(--color-badge-text);
+      border-radius: var(--radius-lg);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .ai-hub .content {
+      padding-bottom: 4rem;
+    }
+
+    .ai-hub .content__container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .ai-hub .card {
+      background: var(--color-bg-primary);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-2xl);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .ai-hub .prompt-space {
+      flex: 0 0 40%;
+    }
+
+    .ai-hub .ai-news {
+      flex: 0 0 60%;
+    }
+
+    @media (max-width: 1180px) {
+      .ai-hub .content__container {
+        flex-direction: column;
+        padding: 0 1.5rem;
+      }
+
+      .ai-hub .prompt-space,
+      .ai-hub .ai-news {
+        flex: none;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .ai-hub .content__container {
+        gap: 1.25rem;
+        padding: 0 1.25rem;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .ai-hub .hero {
+        padding-top: 4rem;
+        padding-bottom: 2.5rem;
+      }
+
+      .ai-hub .content__container {
+        gap: 1rem;
+        padding: 0 1.25rem;
+      }
+
+      .ai-hub .card {
+        padding: 1.25rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .ai-hub .hero {
+        padding-top: 3rem;
+        padding-bottom: 2rem;
+      }
+
+      .ai-hub .content__container {
+        padding: 0 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .ai-hub .hero__container {
+        padding: 0 1rem;
+      }
+
+      .ai-hub .content__container {
+        padding: 0 0.75rem;
+      }
+
+      .ai-hub .card {
+        padding: 1rem;
+      }
+    }
+
+    /* ============================================
+       Components
+       ============================================ */
+
+    .ai-hub .button {
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ai-hub .button--primary {
+      background: var(--color-accent-primary);
+      color: var(--color-text-white);
+    }
+
+    .ai-hub .button--primary:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .ai-hub .button--primary:active {
+      transform: translateY(0);
+    }
+
+    .ai-hub .button--ghost {
+      background: transparent;
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border-medium);
+    }
+
+    .ai-hub .button--ghost:hover {
+      background: var(--color-bg-tertiary);
+      border-color: var(--color-border-dark);
+    }
+
+    .ai-hub .button--ghost:active {
+      background: var(--color-bg-secondary);
+    }
+
+    .ai-hub .button--danger {
+      background: var(--color-danger);
+      color: var(--color-text-white);
+    }
+
+    .ai-hub .button--danger:hover {
+      background: #dc2626;
+    }
+
+    .ai-hub .button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .ai-hub .icon-button {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--color-text-tertiary);
+      transition: all 0.2s ease;
+      padding: 0;
+    }
+
+    .ai-hub .icon-button:hover {
+      background: var(--color-bg-tertiary);
+      color: var(--color-text-primary);
+    }
+
+    .ai-hub .icon-button.delete:hover {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--color-danger);
+    }
+
+    .ai-hub .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .ai-hub .form-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .ai-hub .form-input,
+    .ai-hub .form-textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--color-border-medium);
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      color: var(--color-text-primary);
+      background: var(--color-bg-primary);
+      transition: all 0.2s ease;
+    }
+
+    .ai-hub .search-input {
+      padding: 0.625rem 1rem;
+      border: 1px solid var(--color-border-medium);
+      border-radius: var(--radius-pill);
+      font-size: 0.875rem;
+      color: var(--color-text-primary);
+      background: var(--color-bg-secondary);
+      transition: all 0.2s ease;
+      min-width: 200px;
+    }
+
+    .ai-hub .search-input:focus {
+      outline: none;
+      border-color: var(--color-accent-primary);
+      background: var(--color-bg-primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .ai-hub .search-input::placeholder {
+      color: var(--color-text-tertiary);
+    }
+
+    .ai-hub .sort-select {
+      padding: 0.625rem 1rem;
+      border: 1px solid var(--color-border-medium);
+      border-radius: var(--radius-pill);
+      font-size: 0.875rem;
+      color: var(--color-text-primary);
+      background: var(--color-bg-secondary);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      min-width: 150px;
+    }
+
+    .ai-hub .sort-select:hover {
+      border-color: var(--color-border-dark);
+      background: var(--color-bg-tertiary);
+    }
+
+    .ai-hub .sort-select:focus {
+      outline: none;
+      border-color: var(--color-accent-primary);
+      background: var(--color-bg-primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .ai-hub .form-input:focus,
+    .ai-hub .form-textarea:focus {
+      outline: none;
+      border-color: var(--color-accent-primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .ai-hub .form-input::placeholder,
+    .ai-hub .form-textarea::placeholder {
+      color: var(--color-text-tertiary);
+    }
+
+    .ai-hub .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .ai-hub .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1.5rem;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .ai-hub .modal-content {
+      background: var(--color-bg-primary);
+      border-radius: var(--radius-2xl);
+      padding: 2rem;
+      max-width: 600px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: slideUp 0.3s ease;
+    }
+
+    .ai-hub .modal__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+
+    .ai-hub .modal__title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+
+    .ai-hub .modal__close {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-bg-tertiary);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .ai-hub .modal__close:hover {
+      background: var(--color-bg-secondary);
+    }
+
+    .ai-hub .modal__body {
+      margin-bottom: 1.5rem;
+    }
+
+    .ai-hub .modal__actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .ai-hub .prompt-text {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--color-text-secondary);
+      white-space: pre-wrap;
+      margin: 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .ai-hub .badge--status {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+    }
+
+    .ai-hub .badge--success {
+      background: var(--color-success);
+      color: white;
+    }
+
+    .ai-hub .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--color-text-primary);
+      color: var(--color-text-white);
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      z-index: 2000;
+      animation: slideUp 0.3s ease;
+      max-width: 400px;
+    }
+
+    .ai-hub .inline-alert {
+      padding: 0.75rem 1rem;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid var(--color-danger);
+      border-radius: var(--radius-md);
+      color: var(--color-danger);
+      font-size: 0.875rem;
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .ai-hub .inline-alert--success {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: var(--color-success);
+      color: var(--color-success);
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .ai-hub .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--color-border-light);
+      border-top-color: var(--color-accent-primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .ai-hub .empty-state {
+      padding: 2rem;
+      text-align: center;
+      color: var(--color-text-tertiary);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .ai-hub .load-more-btn {
+      width: 100%;
+      margin-top: 0.75rem;
+      padding: 0.75rem 1rem;
+      text-align: center;
+      justify-content: center;
+    }
+
+    /* ============================================
+       Prompt Space Card
+       ============================================ */
+
+    .ai-hub .prompt-space__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .ai-hub .prompt-space__title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+
+    .ai-hub .prompt-space__header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .ai-hub .prompt-space__category-chips {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+      scrollbar-width: thin;
+    }
+
+    .ai-hub .prompt-space__category-chips::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .ai-hub .prompt-space__category-chips::-webkit-scrollbar-track {
+      background: var(--color-bg-secondary);
+      border-radius: 2px;
+    }
+
+    .ai-hub .prompt-space__category-chips::-webkit-scrollbar-thumb {
+      background: var(--color-border-medium);
+      border-radius: 2px;
+    }
+
+    .ai-hub .category-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.875rem;
+      background: var(--color-chip-bg);
+      color: var(--color-text-secondary);
+      border-radius: var(--radius-lg);
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .ai-hub .category-chip:hover {
+      background: var(--color-bg-tertiary);
+      border-color: var(--color-border-medium);
+    }
+
+    .ai-hub .category-chip--active {
+      background: var(--color-chip-active-bg);
+      color: var(--color-chip-active-text);
+      border-color: var(--color-chip-active-text);
+      font-weight: 600;
+    }
+
+    .ai-hub .category-chip__delete {
+      width: 14px;
+      height: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-tertiary);
+      cursor: pointer;
+      transition: color 0.2s ease;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .ai-hub .category-chip__delete:hover {
+      color: var(--color-danger);
+    }
+
+    .ai-hub .upload-panel {
+      flex: 1;
+    }
+
+    .ai-hub .drop-zone {
+      border: 2px dashed var(--color-border-medium);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      text-align: center;
+      background: var(--color-bg-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ai-hub .drop-zone:hover,
+    .ai-hub .drop-zone.drag-over {
+      border-color: var(--color-accent-primary);
+      background: var(--color-badge-bg);
+    }
+
+    .ai-hub .drop-zone.uploading {
+      pointer-events: none;
+      opacity: 0.6;
+      border-color: var(--color-accent-primary);
+    }
+
+    .ai-hub .drop-zone__icon {
+      color: var(--color-text-tertiary);
+      margin-bottom: 1rem;
+    }
+
+    .ai-hub .drop-zone__text {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      margin: 0 0 0.25rem 0;
+    }
+
+    .ai-hub .drop-zone__subtext {
+      font-size: 0.75rem;
+      color: var(--color-text-tertiary);
+      margin: 0;
+    }
+
+    .ai-hub .file-list {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+      scrollbar-width: thin;
+    }
+
+    .ai-hub .file-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .ai-hub .file-list::-webkit-scrollbar-track {
+      background: var(--color-bg-secondary);
+      border-radius: 3px;
+    }
+
+    .ai-hub .file-list::-webkit-scrollbar-thumb {
+      background: var(--color-border-medium);
+      border-radius: 3px;
+    }
+
+    .ai-hub .file-list::-webkit-scrollbar-thumb:hover {
+      background: var(--color-border-dark);
+    }
+
+    .ai-hub .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem;
+      background: var(--color-bg-tertiary);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border-light);
+      transition: all 0.2s ease;
+    }
+
+    .ai-hub .file-item:hover {
+      background: var(--color-bg-secondary);
+      border-color: var(--color-border-medium);
+    }
+
+    .ai-hub .file-item__info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ai-hub .file-item__icon {
+      width: 20px;
+      height: 20px;
+      color: var(--color-accent-primary);
+      flex-shrink: 0;
+    }
+
+    .ai-hub .file-item__details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ai-hub .file-item__name {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ai-hub .file-item__date {
+      font-size: 0.75rem;
+      color: var(--color-text-tertiary);
+      margin-top: 0.25rem;
+    }
+
+
+    @media (max-width: 768px) {
+      .ai-hub .drop-zone {
+        padding: 1.5rem;
+      }
+
+      .ai-hub .prompt-space__header-actions {
+        width: 100%;
+      }
+
+      .ai-hub .prompt-space__header-actions .sort-select,
+      .ai-hub .prompt-space__header-actions .search-input {
+        min-width: 120px;
+        flex: 1;
+      }
+    }
+
+    /* ============================================
+       AI News Card
+       ============================================ */
+
+    .ai-hub .ai-news__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .ai-hub .ai-news__title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+
+    .ai-hub .ai-news__header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .ai-hub .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-height: 600px;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+      scrollbar-width: thin;
+    }
+
+    .ai-hub .news-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .ai-hub .news-list::-webkit-scrollbar-track {
+      background: var(--color-bg-secondary);
+      border-radius: 3px;
+    }
+
+    .ai-hub .news-list::-webkit-scrollbar-thumb {
+      background: var(--color-border-medium);
+      border-radius: 3px;
+    }
+
+    .ai-hub .news-list::-webkit-scrollbar-thumb:hover {
+      background: var(--color-border-dark);
+    }
+
+    .ai-hub .news-item {
+      padding: 1rem;
+      background: var(--color-bg-tertiary);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border-light);
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .ai-hub .news-item:hover {
+      background: var(--color-bg-secondary);
+      border-color: var(--color-border-medium);
+    }
+
+    .ai-hub .news-item__title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-accent-primary);
+      text-decoration: none;
+      margin-bottom: 0.5rem;
+      display: block;
+      transition: color 0.2s ease;
+      padding-right: 2rem;
+    }
+
+    .ai-hub .news-item__title:hover {
+      color: var(--color-accent-hover);
+      text-decoration: underline;
+    }
+
+    .ai-hub .news-item__meta {
+      font-size: 0.75rem;
+      color: var(--color-text-tertiary);
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .ai-hub .news-item__date {
+      font-weight: 500;
+      color: var(--color-text-secondary);
+    }
+
+    .ai-hub .news-item__separator {
+      color: var(--color-text-tertiary);
+    }
+
+    .ai-hub .news-item__note {
+      display: inline;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ai-hub .news-item__delete {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 20px;
+      height: 20px;
+      color: var(--color-text-tertiary);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .ai-hub .news-item__delete:hover {
+      color: var(--color-danger);
+    }
+
+    .ai-hub .news-group-header {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      padding: 0.75rem 1rem;
+      background: var(--color-bg-secondary);
+      border-radius: var(--radius-md);
+      margin-bottom: 0.75rem;
+      border-left: 3px solid var(--color-accent-primary);
+    }
+
+    .ai-hub .news-group-header:not(:first-child) {
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .ai-hub .ai-news__header-actions {
+        width: 100%;
+      }
+
+      .ai-hub .ai-news__header-actions .sort-select,
+      .ai-hub .ai-news__header-actions .search-input {
+        min-width: 120px;
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Root wrapper for style isolation -->
+  <div class="ai-hub">
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero__container">
+        <h1 class="hero__title">AI Enablement Hub</h1>
+        <p class="hero__subtitle">Your space for approved prompts and AI news.</p>
+      </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content">
+      <div class="content__container">
+
+        <!-- Prompt Space Card -->
+        <div class="card prompt-space">
+          <!-- Header -->
+          <div class="prompt-space__header">
+            <h2 class="prompt-space__title">Prompt Space</h2>
+            <div class="prompt-space__header-actions">
+              <select class="sort-select" id="promptsSortSelect" title="Sort prompts">
+                <option value="date">Sort by Date</option>
+                <option value="name">Sort by Name</option>
+              </select>
+              <input type="text" class="search-input" id="promptSearchInput" placeholder="Search prompts...">
+              <button class="button button--ghost button--pill" id="addCategoryBtn">
+                + New category
+              </button>
+            </div>
+          </div>
+
+          <!-- Category chips -->
+          <div class="prompt-space__category-chips" id="categoryChips">
+            <!-- Categories will be rendered here -->
+          </div>
+
+          <!-- Upload panel -->
+          <div class="upload-panel">
+            <div class="drop-zone" id="dropZone">
+              <svg class="drop-zone__icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <p class="drop-zone__text">Drop .doc, .docx or .pdf here</p>
+              <p class="drop-zone__subtext">or click to browse</p>
+              <input type="file" id="fileInput" accept=".doc,.docx,.pdf" multiple style="display: none;">
+            </div>
+
+            <!-- File list -->
+            <div class="file-list" id="fileList">
+              <!-- Files will be rendered here -->
+            </div>
+
+            <!-- Error alert placeholder -->
+            <div class="inline-alert" id="uploadError" style="display: none;"></div>
+          </div>
+        </div>
+
+        <!-- AI News Card -->
+        <div class="card ai-news">
+          <!-- Header -->
+          <div class="ai-news__header">
+            <h2 class="ai-news__title">AI News</h2>
+            <div class="ai-news__header-actions">
+              <select class="sort-select" id="newsGroupSelect" title="Group news">
+                <option value="month">By Month</option>
+                <option value="week">By Week</option>
+                <option value="none">No Grouping</option>
+              </select>
+              <select class="sort-select" id="newsSortSelect" title="Sort news">
+                <option value="date">Sort by Date</option>
+                <option value="name">Sort by Name</option>
+              </select>
+              <input type="text" class="search-input" id="newsSearchInput" placeholder="Search news...">
+              <button class="button button--primary button--pill" id="addNewsBtn">
+                <span>+ Add link</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- News list -->
+          <div class="news-list" id="newsList">
+            <!-- News items will be rendered here -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Modals -->
+
+  <!-- Add Category Modal -->
+  <div class="modal-overlay" id="addCategoryModal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="addCategoryModalTitle">
+    <div class="modal-content">
+      <div class="modal__header">
+        <h3 id="addCategoryModalTitle" class="modal__title">Add New Category</h3>
+        <button class="icon-button modal__close" aria-label="Close modal" data-close-modal="addCategoryModal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <form id="addCategoryForm">
+          <div class="form-group">
+            <label for="categoryName" class="form-label">Category Name</label>
+            <input type="text" id="categoryName" class="form-input" placeholder="e.g., Partner" required>
+          </div>
+          <div class="modal__actions">
+            <button type="button" class="button button--ghost" data-close-modal="addCategoryModal">Cancel</button>
+            <button type="submit" class="button button--primary">Create Category</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add News Modal -->
+  <div class="modal-overlay" id="addNewsModal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="addNewsModalTitle">
+    <div class="modal-content">
+      <div class="modal__header">
+        <h3 id="addNewsModalTitle" class="modal__title">Add AI News</h3>
+        <button class="icon-button modal__close" aria-label="Close modal" data-close-modal="addNewsModal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <form id="addNewsForm">
+          <div class="form-group">
+            <label for="newsTitle" class="form-label">Title</label>
+            <input type="text" id="newsTitle" class="form-input" placeholder="e.g., OpenAI releases GPT-5" required>
+          </div>
+          <div class="form-group">
+            <label for="newsUrl" class="form-label">URL</label>
+            <input type="url" id="newsUrl" class="form-input" placeholder="https://..." required>
+          </div>
+          <div class="form-group">
+            <label for="newsNote" class="form-label">Note (optional)</label>
+            <textarea id="newsNote" class="form-textarea" placeholder="Brief summary or notes..."></textarea>
+          </div>
+          <div class="modal__actions">
+            <button type="button" class="button button--ghost" data-close-modal="addNewsModal">Cancel</button>
+            <button type="submit" class="button button--primary">Add News</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-overlay" id="confirmModal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-content">
+      <div class="modal__header">
+        <h3 id="confirmModalTitle" class="modal__title">Confirm Action</h3>
+        <button class="icon-button modal__close" aria-label="Close modal" data-close-modal="confirmModal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p id="confirmMessage"></p>
+      </div>
+      <div class="modal__actions">
+        <button type="button" class="button button--ghost" data-close-modal="confirmModal">Cancel</button>
+        <button type="button" class="button button--danger" id="confirmAction">Delete</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast" style="display: none;">
+      <span id="toastMessage"></span>
+    </div>
+
+  </div><!-- End .ai-hub -->
+
+  <!-- JavaScript -->
+  <script>
+    // ============================================
+    // AI ENABLEMENT HUB - Standalone Version
+    // ============================================
+    // This version uses localStorage for data persistence.
+    // Each user has their own isolated data stored in their browser.
+    //
+    // FOR SHAREPOINT INTEGRATION:
+    // Replace localStorage calls with SharePoint REST API calls.
+    // See comments marked with "TODO: SharePoint" below.
+    // ============================================
+
+    (function() {
+      'use strict';
+
+      // ============================================
+      // STATE MANAGEMENT (localStorage)
+      // ============================================
+      // TODO: SharePoint - Replace with SharePoint REST API calls
+
+      const STORAGE_KEY = 'ai-hub-data';
+
+      function loadStateFromStorage() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          return JSON.parse(stored);
+        }
+        return {
+          currentUser: "demo@example.com",
+          categories: [
+            { id: "sales", name: "Sales Enablement", protected: true }
+          ],
+          selectedCategoryId: "sales",
+          filesByCategory: { sales: [] },
+          promptsByCategory: { sales: [] },
+          newsItems: []
+        };
+      }
+
+      function saveStateToStorage(state) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      let state = loadStateFromStorage();
+
+      function generateId() {
+        return Date.now().toString(36) + Math.random().toString(36).substr(2);
+      }
+
+      // ============================================
+      // PERMISSIONS
+      // ============================================
+
+      const HUB_OWNERS = ["fabricio@company.com"];
+
+      function isOwner(userEmail) {
+        return HUB_OWNERS.includes(userEmail);
+      }
+
+      function canDelete(userEmail) {
+        return isOwner(userEmail);
+      }
+
+      function canDeleteCategory(userEmail) {
+        return isOwner(userEmail);
+      }
+
+      // ============================================
+      // UTILITY FUNCTIONS
+      // ============================================
+
+      function formatDateUK(date) {
+        const d = new Date(date);
+        const options = { day: '2-digit', month: 'short', year: 'numeric' };
+        return new Intl.DateTimeFormat('en-GB', options).format(d);
+      }
+
+      function showToast(message, duration = 3000) {
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        toastMessage.textContent = message;
+        toast.style.display = 'block';
+        setTimeout(() => {
+          toast.style.display = 'none';
+        }, duration);
+      }
+
+      function showInlineAlert(elementId, message, type = 'error') {
+        const alert = document.getElementById(elementId);
+        if (!alert) return;
+        alert.textContent = message;
+        alert.className = type === 'success' ? 'inline-alert inline-alert--success' : 'inline-alert';
+        alert.style.display = 'flex';
+        setTimeout(() => {
+          alert.style.display = 'none';
+        }, 5000);
+      }
+
+      function hideInlineAlert(elementId) {
+        const alert = document.getElementById(elementId);
+        if (alert) {
+          alert.style.display = 'none';
+        }
+      }
+
+      function isValidFileType(file) {
+        const allowedExtensions = ['.doc', '.docx', '.pdf'];
+        const fileName = file.name.toLowerCase();
+        return allowedExtensions.some(ext => fileName.endsWith(ext));
+      }
+
+      function isValidFileSize(file) {
+        const maxSize = 10 * 1024 * 1024; // 10 MB
+        return file.size <= maxSize;
+      }
+
+      function isValidUrl(url) {
+        try {
+          new URL(url);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      async function copyToClipboard(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (error) {
+          console.error('Failed to copy to clipboard:', error);
+          return false;
+        }
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      function truncateText(text, maxLength) {
+        if (text.length <= maxLength) return text;
+        return text.substring(0, maxLength) + '...';
+      }
+
+      function getWeekNumber(date) {
+        const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+        const dayNum = d.getUTCDay() || 7;
+        d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+        const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+        return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+      }
+
+      function getStartOfISOWeek(year, week) {
+        const simple = new Date(Date.UTC(year, 0, 1 + (week - 1) * 7));
+        const dayOfWeek = simple.getUTCDay();
+        const isoWeekStart = new Date(simple);
+
+        if (dayOfWeek === 0) {
+          isoWeekStart.setUTCDate(simple.getUTCDate() - 6);
+        } else if (dayOfWeek <= 4) {
+          isoWeekStart.setUTCDate(simple.getUTCDate() - dayOfWeek + 1);
+        } else {
+          isoWeekStart.setUTCDate(simple.getUTCDate() + (8 - dayOfWeek));
+        }
+
+        return isoWeekStart;
+      }
+
+      // ============================================
+      // APPLICATION STATE
+      // ============================================
+
+      let promptSearchQuery = '';
+      let newsSearchQuery = '';
+      let filesDisplayLimit = 5;
+      let newsDisplayLimit = 5;
+      let filesSortBy = 'date';
+      let newsSortBy = 'date';
+      let newsGroupBy = 'month';
+
+      // ============================================
+      // CATEGORY MANAGEMENT
+      // ============================================
+
+      function renderCategories() {
+        const container = document.getElementById('categoryChips');
+        const categories = state.categories;
+        const selectedCategoryId = state.selectedCategoryId;
+        const currentUser = state.currentUser;
+        const canDelCat = canDeleteCategory(currentUser);
+
+        container.innerHTML = '';
+
+        categories.forEach(category => {
+          const chip = document.createElement('div');
+          chip.className = 'category-chip';
+          if (category.id === selectedCategoryId) {
+            chip.classList.add('category-chip--active');
+          }
+
+          chip.innerHTML = `
+            <span>${escapeHtml(category.name)}</span>
+            ${!category.protected && canDelCat ? `<span class="category-chip__delete" data-category-id="${category.id}">×</span>` : ''}
+          `;
+
+          chip.addEventListener('click', (e) => {
+            if (!e.target.classList.contains('category-chip__delete')) {
+              state.selectedCategoryId = category.id;
+              saveStateToStorage(state);
+              renderCategories();
+              renderFiles();
+            }
+          });
+
+          if (!category.protected && canDelCat) {
+            const deleteIcon = chip.querySelector('.category-chip__delete');
+            deleteIcon?.addEventListener('click', (e) => {
+              e.stopPropagation();
+              handleDeleteCategory(category.id, category.name);
+            });
+          }
+
+          container.appendChild(chip);
+        });
+      }
+
+      function handleAddCategory() {
+        const modal = document.getElementById('addCategoryModal');
+        const input = document.getElementById('categoryName');
+        input.value = '';
+        showModal(modal);
+      }
+
+      function handleCategoryFormSubmit(e) {
+        e.preventDefault();
+        const input = document.getElementById('categoryName');
+        const categoryName = input.value.trim();
+
+        if (!categoryName) {
+          showToast('Category name is required');
+          return;
+        }
+
+        if (state.categories.some(cat => cat.name.toLowerCase() === categoryName.toLowerCase())) {
+          showToast('Category already exists');
+          return;
+        }
+
+        const id = generateId();
+        const category = { id, name: categoryName, protected: false };
+        state.categories.push(category);
+        state.filesByCategory[id] = [];
+        state.promptsByCategory[id] = [];
+
+        saveStateToStorage(state);
+        renderCategories();
+        hideModal('addCategoryModal');
+        showToast('Category created successfully');
+      }
+
+      function handleDeleteCategory(categoryId, categoryName) {
+        showConfirmDialog(
+          `Are you sure you want to delete "${categoryName}"? This will remove all associated files and prompts.`,
+          () => {
+            const category = state.categories.find(cat => cat.id === categoryId);
+            if (!category || category.protected) {
+              showToast("Cannot delete protected category");
+              return;
+            }
+
+            state.categories = state.categories.filter(cat => cat.id !== categoryId);
+            delete state.filesByCategory[categoryId];
+            delete state.promptsByCategory[categoryId];
+
+            if (state.selectedCategoryId === categoryId) {
+              state.selectedCategoryId = state.categories[0]?.id;
+            }
+
+            saveStateToStorage(state);
+            renderCategories();
+            renderFiles();
+            showToast('Category deleted successfully');
+          }
+        );
+      }
+
+      // ============================================
+      // FILE MANAGEMENT
+      // ============================================
+
+      function renderFiles() {
+        const container = document.getElementById('fileList');
+        const categoryId = state.selectedCategoryId;
+        let files = state.filesByCategory[categoryId] || [];
+        const currentUser = state.currentUser;
+        const canDel = canDelete(currentUser);
+
+        if (promptSearchQuery) {
+          files = files.filter(file =>
+            file.name.toLowerCase().includes(promptSearchQuery.toLowerCase())
+          );
+        }
+
+        files = sortItems(files, filesSortBy);
+
+        const totalFiles = files.length;
+        const displayedFiles = files.slice(0, filesDisplayLimit);
+        const hasMore = totalFiles > filesDisplayLimit;
+
+        container.innerHTML = '';
+
+        if (totalFiles === 0) {
+          const emptyMessage = promptSearchQuery
+            ? `No files matching "${promptSearchQuery}"`
+            : 'No files uploaded yet. Drag and drop files above or click to browse.';
+          container.innerHTML = `<div class="empty-state">${emptyMessage}</div>`;
+          return;
+        }
+
+        displayedFiles.forEach(file => {
+          const item = document.createElement('div');
+          item.className = 'file-item';
+
+          item.innerHTML = `
+            <div class="file-item__info">
+              <svg class="file-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+              <div class="file-item__details">
+                <div class="file-item__name" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</div>
+                <div class="file-item__date">${formatDateUK(file.uploadedAt)}</div>
+              </div>
+            </div>
+            ${canDel ? `
+              <button class="icon-button delete" aria-label="Delete file" data-file-id="${file.id}">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+              </button>
+            ` : ''}
+          `;
+
+          if (canDel) {
+            const deleteBtn = item.querySelector('.icon-button');
+            deleteBtn?.addEventListener('click', () => handleDeleteFile(file.id, file.name));
+          }
+
+          container.appendChild(item);
+        });
+
+        if (hasMore) {
+          const loadMoreBtn = document.createElement('button');
+          loadMoreBtn.className = 'button button--ghost load-more-btn';
+          loadMoreBtn.textContent = `Load More (${totalFiles - filesDisplayLimit} remaining)`;
+          loadMoreBtn.addEventListener('click', () => {
+            filesDisplayLimit += 5;
+            renderFiles();
+          });
+          container.appendChild(loadMoreBtn);
+        }
+      }
+
+      function attachFileUploadListeners() {
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+
+        dropZone.addEventListener('click', () => {
+          fileInput.click();
+        });
+
+        fileInput.addEventListener('change', (e) => {
+          handleFileUpload(Array.from(e.target.files));
+          e.target.value = '';
+        });
+
+        dropZone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dropZone.classList.add('drag-over');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+          dropZone.classList.remove('drag-over');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropZone.classList.remove('drag-over');
+          handleFileUpload(Array.from(e.dataTransfer.files));
+        });
+      }
+
+      function handleFileUpload(files) {
+        const dropZone = document.getElementById('dropZone');
+        hideInlineAlert('uploadError');
+
+        for (const file of files) {
+          if (!isValidFileType(file)) {
+            showInlineAlert('uploadError', 'Only Word/PDF files are allowed.', 'error');
+            continue;
+          }
+
+          if (!isValidFileSize(file)) {
+            showInlineAlert('uploadError', 'File too large. Maximum size is 10MB.', 'error');
+            continue;
+          }
+
+          const categoryId = state.selectedCategoryId;
+          const fileEntry = {
+            id: generateId(),
+            name: file.name,
+            size: file.size,
+            uploadedAt: new Date().toISOString(),
+            uploadedBy: state.currentUser,
+            fileUrl: null
+          };
+
+          state.filesByCategory[categoryId].push(fileEntry);
+          saveStateToStorage(state);
+          renderFiles();
+          showToast('File uploaded successfully (simulated)');
+        }
+      }
+
+      function handleDeleteFile(fileId, fileName) {
+        showConfirmDialog(
+          `Delete "${fileName}"?`,
+          () => {
+            const categoryId = state.selectedCategoryId;
+            state.filesByCategory[categoryId] = state.filesByCategory[categoryId].filter(
+              file => file.id !== fileId
+            );
+            saveStateToStorage(state);
+            renderFiles();
+            showToast('File deleted successfully');
+          }
+        );
+      }
+
+
+      // ============================================
+      // NEWS MANAGEMENT
+      // ============================================
+
+      function renderNews() {
+        const container = document.getElementById('newsList');
+        let newsItems = state.newsItems;
+        const currentUser = state.currentUser;
+        const canDel = canDelete(currentUser);
+
+        if (newsSearchQuery) {
+          newsItems = newsItems.filter(news =>
+            news.title.toLowerCase().includes(newsSearchQuery.toLowerCase()) ||
+            (news.note && news.note.toLowerCase().includes(newsSearchQuery.toLowerCase()))
+          );
+        }
+
+        newsItems = sortItems(newsItems, newsSortBy);
+
+        container.innerHTML = '';
+
+        if (newsItems.length === 0) {
+          const emptyMessage = newsSearchQuery
+            ? `No news matching "${newsSearchQuery}"`
+            : 'No AI news yet. Add the latest AI News here.';
+          container.innerHTML = `<div class="empty-state">${emptyMessage}</div>`;
+          return;
+        }
+
+        if (newsGroupBy !== 'none') {
+          renderGroupedNews(newsItems, canDel, container);
+        } else {
+          renderFlatNews(newsItems, canDel, container);
+        }
+      }
+
+      function renderFlatNews(newsItems, canDel, container) {
+        const totalNews = newsItems.length;
+        const displayedNews = newsItems.slice(0, newsDisplayLimit);
+        const hasMore = totalNews > newsDisplayLimit;
+
+        displayedNews.forEach(news => {
+          const item = document.createElement('div');
+          item.className = 'news-item';
+
+          const notePreview = news.note ? truncateText(news.note, 100) : '';
+
+          item.innerHTML = `
+            <a href="${escapeHtml(news.url)}" class="news-item__title" target="_blank" rel="noopener noreferrer">
+              ${escapeHtml(news.title)}
+            </a>
+            <div class="news-item__meta">
+              <span class="news-item__date">${formatDateUK(news.date)}</span>
+              ${notePreview ? `
+                <span class="news-item__separator">·</span>
+                <span class="news-item__note">${escapeHtml(notePreview)}</span>
+              ` : ''}
+            </div>
+            ${canDel ? `
+              <button class="icon-button delete news-item__delete" aria-label="Delete news item" data-news-id="${news.id}">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+              </button>
+            ` : ''}
+          `;
+
+          if (canDel) {
+            const deleteBtn = item.querySelector('.news-item__delete');
+            deleteBtn?.addEventListener('click', () => handleDeleteNews(news.id, news.title));
+          }
+
+          container.appendChild(item);
+        });
+
+        if (hasMore) {
+          const loadMoreBtn = document.createElement('button');
+          loadMoreBtn.className = 'button button--ghost load-more-btn';
+          loadMoreBtn.textContent = `Load More (${totalNews - newsDisplayLimit} remaining)`;
+          loadMoreBtn.addEventListener('click', () => {
+            newsDisplayLimit += 5;
+            renderNews();
+          });
+          container.appendChild(loadMoreBtn);
+        }
+      }
+
+      function renderGroupedNews(newsItems, canDel, container) {
+        const groups = {};
+        let totalItems = 0;
+
+        newsItems.forEach(news => {
+          const date = new Date(news.date);
+          let groupKey;
+
+          if (newsGroupBy === 'month') {
+            groupKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+          } else {
+            const weekNum = getWeekNumber(date);
+            groupKey = `${date.getFullYear()}-W${String(weekNum).padStart(2, '0')}`;
+          }
+
+          if (!groups[groupKey]) {
+            groups[groupKey] = [];
+          }
+          groups[groupKey].push(news);
+          totalItems++;
+        });
+
+        const sortedGroupKeys = Object.keys(groups).sort().reverse();
+        let itemsRendered = 0;
+        const hasMore = totalItems > newsDisplayLimit;
+
+        sortedGroupKeys.forEach(groupKey => {
+          const groupNews = groups[groupKey];
+
+          const groupHeader = document.createElement('div');
+          groupHeader.className = 'news-group-header';
+          groupHeader.textContent = formatGroupHeader(groupKey, newsGroupBy);
+          container.appendChild(groupHeader);
+
+          groupNews.forEach(news => {
+            if (itemsRendered >= newsDisplayLimit) return;
+
+            const item = document.createElement('div');
+            item.className = 'news-item';
+
+            const notePreview = news.note ? truncateText(news.note, 100) : '';
+
+            item.innerHTML = `
+              <a href="${escapeHtml(news.url)}" class="news-item__title" target="_blank" rel="noopener noreferrer">
+                ${escapeHtml(news.title)}
+              </a>
+              <div class="news-item__meta">
+                <span class="news-item__date">${formatDateUK(news.date)}</span>
+                ${notePreview ? `
+                  <span class="news-item__separator">·</span>
+                  <span class="news-item__note">${escapeHtml(notePreview)}</span>
+                ` : ''}
+              </div>
+              ${canDel ? `
+                <button class="icon-button delete news-item__delete" aria-label="Delete news item" data-news-id="${news.id}">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  </svg>
+                </button>
+              ` : ''}
+            `;
+
+            if (canDel) {
+              const deleteBtn = item.querySelector('.news-item__delete');
+              deleteBtn?.addEventListener('click', () => handleDeleteNews(news.id, news.title));
+            }
+
+            container.appendChild(item);
+            itemsRendered++;
+          });
+        });
+
+        // Add "Load More" button if needed
+        if (hasMore) {
+          const loadMoreBtn = document.createElement('button');
+          loadMoreBtn.className = 'button button--ghost load-more-btn';
+          loadMoreBtn.textContent = `Load More (${totalItems - newsDisplayLimit} remaining)`;
+          loadMoreBtn.addEventListener('click', () => {
+            newsDisplayLimit += 5;
+            renderNews();
+          });
+          container.appendChild(loadMoreBtn);
+        }
+      }
+
+      function handleAddNews() {
+        const modal = document.getElementById('addNewsModal');
+        const titleInput = document.getElementById('newsTitle');
+        const urlInput = document.getElementById('newsUrl');
+        const noteInput = document.getElementById('newsNote');
+        titleInput.value = '';
+        urlInput.value = '';
+        noteInput.value = '';
+        showModal(modal);
+      }
+
+      function handleNewsFormSubmit(e) {
+        e.preventDefault();
+        const titleInput = document.getElementById('newsTitle');
+        const urlInput = document.getElementById('newsUrl');
+        const noteInput = document.getElementById('newsNote');
+        const title = titleInput.value.trim();
+        const url = urlInput.value.trim();
+        const note = noteInput.value.trim();
+
+        if (!title || !url) {
+          showToast('Title and URL are required');
+          return;
+        }
+
+        if (!isValidUrl(url)) {
+          showToast('Please enter a valid URL');
+          return;
+        }
+
+        const news = {
+          id: generateId(),
+          title: title,
+          url: url,
+          note: note || '',
+          date: new Date().toISOString(),
+          addedBy: state.currentUser
+        };
+
+        state.newsItems.unshift(news);
+        saveStateToStorage(state);
+        renderNews();
+        hideModal('addNewsModal');
+        showToast('News added successfully');
+      }
+
+      function handleDeleteNews(newsId, newsTitle) {
+        showConfirmDialog(
+          `Delete news item "${newsTitle}"?`,
+          () => {
+            state.newsItems = state.newsItems.filter(news => news.id !== newsId);
+            saveStateToStorage(state);
+            renderNews();
+            showToast('News deleted successfully');
+          }
+        );
+      }
+
+      // ============================================
+      // HELPER FUNCTIONS
+      // ============================================
+
+      function sortItems(items, sortBy) {
+        const sorted = [...items];
+
+        if (sortBy === 'name') {
+          sorted.sort((a, b) => {
+            const nameA = (a.name || a.title || '').toLowerCase();
+            const nameB = (b.name || b.title || '').toLowerCase();
+            return nameA.localeCompare(nameB);
+          });
+        } else {
+          sorted.sort((a, b) => {
+            const dateA = new Date(a.uploadedAt || a.date);
+            const dateB = new Date(b.uploadedAt || b.date);
+            return dateB - dateA;
+          });
+        }
+
+        return sorted;
+      }
+
+      function formatGroupHeader(groupKey, groupBy) {
+        if (groupBy === 'month') {
+          const [year, month] = groupKey.split('-');
+          const date = new Date(year, parseInt(month) - 1, 1);
+          return date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long' });
+        } else {
+          const [yearString, weekString] = groupKey.split('-W');
+          const year = parseInt(yearString, 10);
+          const week = parseInt(weekString, 10);
+          const weekStart = getStartOfISOWeek(year, week);
+          const day = String(weekStart.getUTCDate()).padStart(2, '0');
+          const month = weekStart.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' });
+          return `Week of ${day} ${month}, ${weekStart.getUTCFullYear()}`;
+        }
+      }
+
+      function handleSortChange(section, sortBy) {
+        if (section === 'files') {
+          filesSortBy = sortBy;
+          filesDisplayLimit = 5;
+          renderFiles();
+        } else if (section === 'prompts') {
+          promptsSortBy = sortBy;
+          promptsDisplayLimit = 5;
+          renderPrompts();
+        } else if (section === 'news') {
+          newsSortBy = sortBy;
+          newsDisplayLimit = 5;
+          renderNews();
+        }
+      }
+
+      function handleGroupChange(groupBy) {
+        newsGroupBy = groupBy;
+        newsDisplayLimit = 5;
+        renderNews();
+      }
+
+      // ============================================
+      // MODAL MANAGEMENT
+      // ============================================
+
+      function showModal(modal) {
+        modal.style.display = 'flex';
+        const firstInput = modal.querySelector('input, textarea');
+        setTimeout(() => firstInput?.focus(), 100);
+      }
+
+      function hideModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+          modal.style.display = 'none';
+        }
+      }
+
+      function showConfirmDialog(message, onConfirm) {
+        const modal = document.getElementById('confirmModal');
+        const messageEl = document.getElementById('confirmMessage');
+        const confirmBtn = document.getElementById('confirmAction');
+
+        messageEl.textContent = message;
+
+        const newConfirmBtn = confirmBtn.cloneNode(true);
+        confirmBtn.parentNode.replaceChild(newConfirmBtn, confirmBtn);
+
+        newConfirmBtn.addEventListener('click', () => {
+          onConfirm();
+          hideModal('confirmModal');
+        });
+
+        showModal(modal);
+      }
+
+      // ============================================
+      // EVENT LISTENERS
+      // ============================================
+
+      function attachEventListeners() {
+        document.getElementById('addCategoryBtn')?.addEventListener('click', handleAddCategory);
+        document.getElementById('addNewsBtn')?.addEventListener('click', handleAddNews);
+
+        const promptSearchInput = document.getElementById('promptSearchInput');
+        if (promptSearchInput) {
+          promptSearchInput.addEventListener('input', (e) => {
+            promptSearchQuery = e.target.value.trim();
+            filesDisplayLimit = 5;
+            renderFiles();
+          });
+        }
+
+        const newsSearchInput = document.getElementById('newsSearchInput');
+        if (newsSearchInput) {
+          newsSearchInput.addEventListener('input', (e) => {
+            newsSearchQuery = e.target.value.trim();
+            newsDisplayLimit = 5;
+            renderNews();
+          });
+        }
+
+        const promptsSortSelect = document.getElementById('promptsSortSelect');
+        if (promptsSortSelect) {
+          promptsSortSelect.addEventListener('change', (e) => {
+            handleSortChange('prompts', e.target.value);
+          });
+        }
+
+        const newsSortSelect = document.getElementById('newsSortSelect');
+        if (newsSortSelect) {
+          newsSortSelect.addEventListener('change', (e) => {
+            handleSortChange('news', e.target.value);
+          });
+        }
+
+        const newsGroupSelect = document.getElementById('newsGroupSelect');
+        if (newsGroupSelect) {
+          newsGroupSelect.addEventListener('change', (e) => {
+            handleGroupChange(e.target.value);
+          });
+        }
+
+        document.getElementById('addCategoryForm')?.addEventListener('submit', handleCategoryFormSubmit);
+        document.getElementById('addNewsForm')?.addEventListener('submit', handleNewsFormSubmit);
+
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const modalId = e.currentTarget.getAttribute('data-close-modal');
+            hideModal(modalId);
+          });
+        });
+
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+              modal.style.display = 'none';
+            }
+          });
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+              if (modal.style.display === 'flex') {
+                modal.style.display = 'none';
+              }
+            });
+          }
+        });
+
+        attachFileUploadListeners();
+      }
+
+      // ============================================
+      // INITIALIZATION
+      // ============================================
+
+      document.addEventListener('DOMContentLoaded', () => {
+        console.log('AI Enablement Hub initializing...');
+        renderCategories();
+        renderFiles();
+        renderNews();
+        attachEventListeners();
+        console.log('AI Enablement Hub initialized successfully');
+      });
+
+    })();
+  </script>
+</body>
+</html>
